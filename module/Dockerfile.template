@@ -1,4 +1,4 @@
-FROM alpine:20251224 as kernel-build
+FROM alpine:20251224@sha256:ea71a031ed91cd46b00d438876550bc765da43b4ae40f331a12daf62f0937758 as kernel-build
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=Etc/UTC
@@ -27,7 +27,7 @@ COPY load.sh .
 COPY workarounds.sh kernel_modules_headers.tar.gz* ./
 RUN ./build.sh -s %%BALENA_MACHINE_NAME%% -v $OS_VERSION -i $SRC_DIR -o $OUT_DIR
 
-FROM alpine
+FROM alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 ARG SRC_DIR=src
 ARG OUT_DIR=out
